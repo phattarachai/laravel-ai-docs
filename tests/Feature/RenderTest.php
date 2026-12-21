@@ -50,6 +50,17 @@ it('wraps every table and diagram in a block the panel can open full screen', fu
         ->and($html)->toContain('<div class="doc-wide"><button type="button" class="doc-zoom" aria-label="Full screen"></button><div class="doc-tablebox"><table>');
 });
 
+it('keeps the column alignment written in the markdown on headers and cells', function (): void {
+    $html = Markdown::render("| a | b | c |\n|---|:---:|---:|\n| 1 | 2 | 3 |\n", '')['html'];
+
+    expect($html)->toContain('<th>a</th>')
+        ->toContain('<th align="center">b</th>')
+        ->toContain('<th align="right">c</th>')
+        ->toContain('<td>1</td>')
+        ->toContain('<td align="center">2</td>')
+        ->toContain('<td align="right">3</td>');
+});
+
 it('still rewrites links when the configured root climbs out of the project', function (): void {
     // `AI_DOCS_ROOT=../shared/docs` is a legitimate layout. Without normalising, the
     // un-resolved `..` never prefix-matched the resolved link target, so every
