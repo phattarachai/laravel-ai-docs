@@ -1328,6 +1328,16 @@
   vertical-align: top;
 }
 
+/* `|---:|` and `|:---:|` reach the page as an `align` attribute, which any
+   `text-align` rule beats, so the column's own alignment is restated here. */
+.doc-prose :is(th, td)[align='center'] {
+  text-align: center;
+}
+
+.doc-prose :is(th, td)[align='right'] {
+  text-align: right;
+}
+
 .doc-prose th {
   border-bottom: 1px solid var(--doc-line);
   color: var(--doc-muted);
